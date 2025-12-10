@@ -1,7 +1,13 @@
 # Makefile pour Chicken Launcher
 # Compile avec Raylib
 
-CC = gcc
+# Détection automatique du compilateur (clang pour MSYS2 CLANG64, sinon gcc)
+ifeq ($(shell which clang 2>/dev/null),)
+    CC = gcc
+else
+    CC = clang
+endif
+
 CFLAGS = -Wall -Wextra -O2
 LDFLAGS = -lraylib -lm
 
@@ -16,7 +22,7 @@ ifeq ($(UNAME_S),Darwin)
     LDFLAGS += -framework OpenGL -framework Cocoa -framework IOKit -framework CoreVideo
 endif
 
-# Windows (MinGW)
+# Windows (MinGW/MSYS2)
 ifeq ($(OS),Windows_NT)
     LDFLAGS = -lraylib -lopengl32 -lgdi32 -lwinmm
     TARGET = chicken_launcher.exe
